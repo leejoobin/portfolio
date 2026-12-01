@@ -69,7 +69,8 @@ a{color:inherit;text-decoration:none}
 #trkDim,#trkLit{will-change:transform}
 #trkDim .tt{color:#383838}
 .tt{position:absolute;top:calc(426*var(--v));font-size:calc(45*var(--u));line-height:calc(72*var(--u));white-space:nowrap}
-.pi{position:absolute;top:calc(540*var(--v));object-fit:cover;display:block}
+#win{position:absolute;left:calc(961*var(--u));top:calc(540*var(--v));overflow:hidden;will-change:clip-path}
+#win img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
 
 /* tools */
 .tw{top:calc(502*var(--v));font-family:Inter,sans-serif;font-size:calc(66*var(--u));line-height:calc(76*var(--u))}
@@ -79,6 +80,7 @@ a{color:inherit;text-decoration:none}
 .tag{position:absolute;left:0;top:0;font-size:calc(15*var(--u));line-height:calc(19*var(--u));color:#737373;white-space:nowrap;will-change:transform,opacity}
 .ct{position:absolute;inset:0;background:var(--lt);color:#000;visibility:hidden}
 .ct-in{position:absolute;inset:0;opacity:0}
+.ct .gl{background:#e4e4e4}
 .ct-t{left:calc(59*var(--u));top:calc(540*var(--v));font-size:calc(48*var(--u));line-height:calc(57*var(--u))}
 .mail{left:calc(970*var(--u));top:calc(540*var(--v));width:calc(891*var(--u));height:calc(103*var(--v));border-bottom:1px solid #000;font-size:calc(54*var(--u));line-height:calc(65*var(--u))}
 .mail svg{position:absolute;right:0;top:calc(24*var(--v));width:calc(28*var(--u));height:calc(26*var(--u))}
@@ -144,7 +146,7 @@ a{color:inherit;text-decoration:none}
   <section class="scene" id="sW"><div class="stage dk">
     <i class="gl v" style="left:calc(961*var(--u))"></i><i class="gl h" style="top:calc(540*var(--v))"></i>
     <h2 class="a sw-t" id="swT">SELECTED<br>WORK</h2>
-    <div id="ims"></div>
+    <div id="win"></div>
     <div class="lay" id="trkDim"></div>
     <div class="lay" id="litW"><div class="lay" id="trkLit"></div></div>
     <p class="a cat" id="cat"></p>
@@ -155,17 +157,17 @@ a{color:inherit;text-decoration:none}
   <!-- Used Tools → JOOBIN 로고 줌 → Contact -->
   <section class="scene" id="sT"><div class="stage dk">
     <h2 class="a tw l">Waking</h2>
-    <h2 class="a tw r"><span id="twUsed">Used </span>Tools</h2>
+    <h2 class="a tw r">Tools</h2>
     <svg class="lines" id="lines" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg>
     <div id="tags"></div>
     <div class="ct" id="ct">
       <div class="ct-in" id="ctIn">
-        <i class="gl h" style="top:calc(540*var(--v))"></i>
+        <i class="gl h" style="top:calc(540*var(--v))"></i><i class="gl v" style="left:calc(960*var(--u))"></i>
         <p class="a ct-t">작은 차이를 발견하는 디자이너</p>
         <a class="a mail" href="mailto:goodjoob.in@gmail.com">goodjoob.in@gmail.com<svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 24L26 2M9 2h17v16"/></svg></a>
         <span class="a ft" style="left:calc(59*var(--u))">© 2026 LEE JOOBIN</span>
         <span class="a ft" style="left:calc(893*var(--u))">DESIGNED TO CONNECT.</span>
-        <a class="a ft" data-go="home" style="left:calc(1784*var(--u))">Back to top <svg style="width:calc(8*var(--u));height:calc(10*var(--u));margin-left:calc(4*var(--u))" viewBox="0 0 8 10" fill="none" stroke="currentColor"><path d="M4 10V1M1 4l3-3 3 3"/></svg></a>
+        <a class="a ft" data-go="home" style="left:calc(1784*var(--u))">Back To Top <svg style="width:calc(8*var(--u));height:calc(10*var(--u));margin-left:calc(4*var(--u))" viewBox="0 0 8 10" fill="none" stroke="currentColor"><path d="M4 10V1M1 4l3-3 3 3"/></svg></a>
       </div>
     </div>
   </div></section>
@@ -209,8 +211,8 @@ const U='var(--u)';
 const tts=PROJECTS.map(p=>`<span class="tt" style="left:calc(${p.x}*${U})">${esc(p.t)}</span>`).join('');
 $('#trkDim').innerHTML=tts; $('#trkLit').innerHTML=tts;
 /* 이미지 창: 활성 칸(x 961, y 540)에 한 장씩, 피그마 크기 그대로 */
-$('#ims').innerHTML = PROJECTS.map((p,i)=>`<img class="pi" src="${p.src}" alt="${esc(p.t)}" style="z-index:${i+1};left:calc(961*${U});width:calc(${p.img.w}*${U});height:calc(${p.img.h}*${U})">`).join('');
-const pis=[...document.querySelectorAll('#ims .pi')];
+$('#win').innerHTML = PROJECTS.map((p,i)=>`<img src="${p.src}" alt="${esc(p.t)}" style="z-index:${i+1}">`).join('');
+const win=$('#win'), pis=[...win.querySelectorAll('img')];
 
 /* tools */
 $('#tags').innerHTML = TOOLS.map(t=>`<span class="tag">${esc(t[0])}</span>`).join('');
@@ -278,7 +280,6 @@ function layout(){
   document.body.style.height=smooth.offsetHeight+'px';
   maxS=smooth.offsetHeight-H;
   $('#litW').style.clipPath=`inset(0 ${W-1532*u}px 0 ${961*u}px)`;
-  if(!LG) logoGeo();
   target=clamp(scrollY,0,maxS); dirty=true;
 }
 function fitAll(){
@@ -344,14 +345,17 @@ function render(){
   else { const i0=Math.floor(pos), i1=Math.min(last,i0+1), f=pos-i0; shiftX=lerp(PROJECTS[i0].x,PROJECTS[i1].x,f)-985; }
   shiftX+=outP*900;
   const tx=`translate3d(${-shiftX*u}px,0,0)`; $('#trkDim').style.transform=tx; $('#trkLit').style.transform=tx;
+  /* 이미지 창: 다음 이미지가 오른쪽에서 밀려 들어와 덮음(영상 2). 창 크기는 피그마 이미지 크기 사이를 보간 */
+  const pp=Math.max(pos,0), j0=Math.min(last,Math.floor(pp)), j1=Math.min(last,j0+1), jf=pp-j0;
+  win.style.width=lerp(PROJECTS[j0].img.w,PROJECTS[j1].img.w,jf)*u+'px';
+  win.style.height=lerp(PROJECTS[j0].img.h,PROJECTS[j1].img.h,jf)*u+'px';
+  const open=clamp((pos+.5)/.5), cut=clamp(outP/.7);
+  win.style.clipPath=`inset(0 ${cut*100}% 0 ${(1-open)*100}%)`;
+  win.style.visibility=(open>0&&cut<1)?'visible':'hidden';
   pis.forEach((im,i)=>{
-    let r = i===0 ? clamp((pos+.45)/.45) : clamp(pos-(i-1));
-    r=eIO(r);
-    const next = i<last ? clamp(pos-i) : 0;
-    const hide = i<last && clamp(pos-i)>=.985;
-    const cut = i===last ? eIO(clamp(outP/.7)) : 0;
-    im.style.clipPath=`inset(0 ${cut*100}% 0 ${(1-r)*100}%)`;
-    im.style.visibility=(r>0&&!hide&&cut<1)?'visible':'hidden';
+    const o = i===0 ? 0 : clamp(i-pp);
+    im.style.transform=`translate3d(${o*100}%,0,0)`;
+    im.style.visibility=(o<1 && i>=j0)?'visible':'hidden';
   });
   const io=clamp((pos+.45)/.45)*(1-clamp(outP/.5));
   $('#cat').style.opacity=io; $('#desc').style.opacity=io; $('#moreT').style.opacity=io;
@@ -362,7 +366,10 @@ function render(){
   const a1=clamp(t/(H*.7));
   const b=clamp((t-H*.95)/(H*2.0));
   /* 로고가 피그마 크기(z=1)를 넘어 커지면 텍스트·라벨이 어두워짐 */
-  const zMax=1.15*Math.hypot(W,H)/2/(LG.r*u), z0=.14;
+  /* 로고는 제자리에서 확대: 기준점은 로고 중심에 가장 가까운 획(두 번째 O의 오른쪽 획, 피그마 998.5,539) */
+  const OX=998.5, OY=539, ox=OX*u, oy=OY*v;
+  const far=Math.max(Math.hypot(ox,oy),Math.hypot(W-ox,oy),Math.hypot(ox,H-oy),Math.hypot(W-ox,H-oy));
+  const zMax=far*1.08/(21*u), z0=.14;
   let z=0;
   if(b>0){ if(b<.06) z=z0*eOut(b/.06); else z=z0*Math.pow(zMax/z0, eIO((b-.06)/.94)); }
   const dim = clamp(Math.log(Math.max(z,1))/Math.log(4));
@@ -373,21 +380,18 @@ function render(){
     const l=lns[j]; l.setAttribute('x1',CX); l.setAttribute('y1',CY);
     l.setAttribute('x2',lerp(CX,T0[3],eOut(k))); l.setAttribute('y2',lerp(CY,T0[4],eOut(k))); l.style.opacity=k*(1-dim);
   });
-  $('#twUsed').style.opacity=1-clamp(z/1);
   const twO=1-.8*dim; document.querySelectorAll('.tw').forEach(e=>e.style.opacity=twO);
   const ct=$('#ct');
   if(z<=0){ ct.style.visibility='hidden'; }
   else if(b>=1){ ct.style.visibility='visible'; ct.style.clipPath='none'; ct.style.webkitClipPath='none'; }
   else{
-    const kk=eIO(clamp(Math.log(Math.max(z,1))/Math.log(zMax)*1.6));
-    const Px=lerp(LG.cx,LG.ax,kk), Py=lerp(LG.cy,LG.ay,kk);
-    const sx=lerp(LG.cx*u,W/2,kk), sy=lerp(LG.cy*v,H/2,kk);
     const sc=u*z;
-    logoPath.setAttribute('transform',`translate(${sx-Px*sc} ${sy-Py*sc}) scale(${sc})`);
+    logoPath.setAttribute('transform',`translate(${ox-OX*sc} ${oy-OY*sc}) scale(${sc})`);
     ct.style.visibility='visible';
     ct.style.clipPath='url(#logoClip)'; ct.style.webkitClipPath='url(#logoClip)';
   }
   const cc=clamp((t-H*2.95)/(H*.4));
+  nav.style.transform=`translate3d(0,${Math.max(0,navDrop-cur)+13*u*eOut(cc)}px,0)`;
   const ci=$('#ctIn'); ci.style.opacity=cc; ci.style.transform=`translate3d(0,${(1-eOut(cc))*16}px,0)`;
   ct.style.pointerEvents=cc>.5?'auto':'none';
 }
